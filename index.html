@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketspace – Kaufen, Verkaufen, Mieten &amp; Vermieten</title>
+<meta name="description" content="Marktplatz zum Kaufen, Verkaufen, Mieten und Vermieten von Waren – für Tage, Wochen oder Monate.">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e4e2dc;--accent:#0f766e;--accent2:#c2410c;--soft:#e6f2f0;--soft2:#fbeee6;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.nav{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;cursor:pointer}
+.logo span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--accent);color:#fff;font-size:1rem}
+.nav .sp{flex:1}
+.btn{border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:600;background:var(--ink);color:#fff;transition:transform .1s,opacity .2s}
+.btn:hover{opacity:.88}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.acc{background:var(--accent)}.btn.org{background:var(--accent2)}
+.badge{background:var(--accent2);color:#fff;border-radius:999px;font-size:.72rem;padding:1px 7px;margin-left:4px}
+.hero{padding:56px 0 28px}
+.hero h1{font-size:clamp(2rem,4.5vw,3.3rem);line-height:1.08;letter-spacing:-.03em;max-width:760px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);font-size:1.1rem;margin-top:14px;max-width:620px}
+.search{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.search input,.search select{padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0}
+.search input{flex:1 1 300px}
+.modes{display:flex;gap:8px;margin:28px 0 18px;flex-wrap:wrap}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:.92rem}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding-bottom:60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.thumb{aspect-ratio:4/3;display:grid;place-items:center;font-size:4rem;background:var(--soft);position:relative;background-size:cover;background-position:center}
+.thumb.rent{background-color:var(--soft2)}
+.tag{position:absolute;top:10px;left:10px;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff}
+.tag.sale{color:var(--accent)}.tag.rent{color:var(--accent2)}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ctitle{font-weight:700}
+.cmeta{color:var(--muted);font-size:.86rem}
+.price{font-weight:800;font-size:1.15rem;margin-top:auto;padding-top:6px}
+.price small{font-weight:500;color:var(--muted);font-size:.85rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 0 60px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.how b{display:block;font-size:1.05rem;margin:8px 0 4px}
+.how p{color:var(--muted);font-size:.93rem}
+.how .ic{font-size:1.8rem}
+h2.sec{font-size:1.5rem;letter-spacing:-.02em;margin:10px 0 16px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.88rem}
+.ov{position:fixed;inset:0;background:rgba(20,20,22,.5);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:40px 14px}
+.ov.on{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:640px;width:100%;padding:26px;position:relative;animation:pop .18s ease}
+@keyframes pop{from{transform:translateY(10px);opacity:0}}
+.x{position:absolute;top:14px;right:14px;border:0;background:var(--bg);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1.1rem}
+.modal h3{font-size:1.4rem;margin-bottom:14px;padding-right:40px}
+.f{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.f label{font-weight:600;font-size:.88rem}
+.f input,.f select,.f textarea{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.seg button{padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.seg button.on{border-color:var(--accent);background:var(--soft)}
+.seg button.on.r{border-color:var(--accent2);background:var(--soft2)}
+.dthumb{border-radius:12px;margin-bottom:16px;font-size:6rem}
+.box{background:var(--bg);border-radius:12px;padding:14px;margin:14px 0}
+.sum{display:flex;justify-content:space-between;margin-top:6px}
+.sum.t{font-weight:800;font-size:1.1rem;border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+.err{color:#b91c1c;font-size:.88rem;margin-top:6px}
+.booked{font-size:.85rem;color:var(--muted);margin-top:8px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li .e{font-size:2rem;width:48px;text-align:center}
+.li .m{flex:1}.li .m small{color:var(--muted);display:block}
+.lnk{border:0;background:none;color:#b91c1c;cursor:pointer;font-size:.85rem}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;transition:transform .25s;z-index:60;font-weight:600}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.sold{opacity:.55}
+@media(max-width:560px){.row{grid-template-columns:1fr}.nav .hide{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="logo" onclick="scrollTo({top:0,behavior:'smooth'})"><span>M</span>Marketspace</div>
+<div class="sp"></div>
+<button class="btn ghost" onclick="openMine()">Meine Aktivitäten<span class="badge" id="cnt" hidden>0</span></button>
+<button class="btn acc" onclick="openNew()">+ Inserieren</button>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+<h1>Kaufen, verkaufen, <em>mieten</em> und vermieten – alles an einem Ort.</h1>
+<p>Verkaufe, was du nicht mehr brauchst, oder verdiene Geld, indem du Dinge für Tage, Wochen oder Monate vermietest. Und finde genau das, was du suchst – zum Behalten oder nur für eine Weile.</p>
+<div class="search">
+<input id="q" type="search" placeholder="Wonach suchst du? z. B. Bohrmaschine, Fahrrad, Kamera …" oninput="render()">
+<select id="cat" onchange="render()"><option value="">Alle Kategorien</option></select>
+<select id="sort" onchange="render()"><option value="new">Neueste zuerst</option><option value="asc">Preis aufsteigend</option><option value="desc">Preis absteigend</option></select>
+</div>
+</section>
+
+<div class="modes" id="modes">
+<button class="chip on" data-m="">Alle Angebote</button>
+<button class="chip" data-m="sale">🛒 Zu kaufen</button>
+<button class="chip" data-m="rent">📅 Zu mieten</button>
+</div>
+<div class="grid" id="grid"></div>
+
+<h2 class="sec">So funktioniert's</h2>
+<div class="how">
+<div><span class="ic">📸</span><b>Inserat erstellen</b><p>Wähle „Verkaufen“ oder „Vermieten“, gib Preis und Beschreibung an – fertig in einer Minute.</p></div>
+<div><span class="ic">🛒</span><b>Kaufen</b><p>Finde ein Angebot, sieh dir die Details an und reserviere den Artikel mit einem Klick.</p></div>
+<div><span class="ic">📅</span><b>Mieten</b><p>Wähle Start- und Enddatum – der Gesamtpreis wird automatisch berechnet, belegte Zeiträume sind gesperrt.</p></div>
+<div><span class="ic">💶</span><b>Vermieten</b><p>Lege einen Preis pro Tag, Woche oder Monat fest und verdiene mit Dingen, die sonst nur herumliegen.</p></div>
+</div>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Marketspace · Demo-Marktplatz. Die Beispielangebote sind erfunden; Inserate, Käufe und Buchungen werden nur lokal in deinem Browser gespeichert, es findet keine echte Zahlung statt.</div></footer>
+
+<div class="ov" id="ov" onclick="if(event.target===this)closeM()"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS={elektronik:"Elektronik",werkzeug:"Werkzeug & Garten",fahrzeuge:"Fahrräder & Fahrzeuge",freizeit:"Freizeit & Sport",haushalt:"Haushalt & Möbel",mode:"Mode",events:"Events & Party",sonstiges:"Sonstiges"};
+const UNITS={tag:["Tag",1],woche:["Woche",7],monat:["Monat",30]};
+const DEMO=[
+{id:"d1",type:"rent",title:"Akku-Bohrhammer mit Koffer",cat:"werkzeug",price:12,unit:"tag",loc:"Wien",emoji:"🔨",desc:"Kraftvoller Bohrhammer inkl. 2 Akkus, Ladegerät und Bohrer-Set. Ideal für Renovierungen."},
+{id:"d2",type:"sale",title:"City-Fahrrad 28 Zoll",cat:"fahrzeuge",price:240,loc:"Graz",emoji:"🚲",desc:"Gepflegtes Stadtrad, 7-Gang-Nabenschaltung, Licht und Gepäckträger. Kleine Gebrauchsspuren."},
+{id:"d3",type:"rent",title:"Spiegelreflexkamera + Objektiv",cat:"elektronik",price:35,unit:"tag",loc:"Linz",emoji:"📷",desc:"Kamera mit 18–135 mm Objektiv, Speicherkarte und Tasche. Perfekt für Hochzeiten oder Urlaub."},
+{id:"d4",type:"sale",title:"Spielkonsole mit 2 Controllern",cat:"elektronik",price:310,loc:"Salzburg",emoji:"🎮",desc:"Wenig genutzt, Originalverpackung vorhanden, inkl. zwei Controllern."},
+{id:"d5",type:"rent",title:"Dachbox 420 Liter",cat:"freizeit",price:45,unit:"woche",loc:"Innsbruck",emoji:"🧳",desc:"Abschließbare Dachbox für Skiurlaub oder Sommerreise, passt auf gängige Querträger."},
+{id:"d6",type:"rent",title:"Partyzelt 6 × 3 m",cat:"events",price:39,unit:"tag",loc:"Wien",emoji:"⛺",desc:"Stabiles Pavillonzelt mit Seitenwänden, Aufbau in ca. 30 Minuten zu zweit."},
+{id:"d7",type:"sale",title:"Massivholz-Esstisch",cat:"haushalt",price:180,loc:"St. Pölten",emoji:"🪑",desc:"Eiche geölt, 160 × 90 cm, für 6 Personen. Nur Selbstabholung."},
+{id:"d8",type:"rent",title:"E-Lastenrad",cat:"fahrzeuge",price:220,unit:"monat",loc:"Graz",emoji:"🛵",desc:"Lastenrad mit Elektroantrieb, Reichweite ca. 70 km, inkl. Regenverdeck und Schloss."},
+{id:"d9",type:"sale",title:"Winterjacke Gr. M, neuwertig",cat:"mode",price:65,loc:"Klagenfurt",emoji:"🧥",desc:"Warme Daunenjacke, einmal getragen, wasserabweisend."},
+{id:"d10",type:"rent",title:"Beamer Full HD + Leinwand",cat:"elektronik",price:25,unit:"tag",loc:"Linz",emoji:"📽️",desc:"Heller Beamer mit 2-m-Leinwand und HDMI-Kabel. Für Filmabende, Präsentationen und Feiern."},
+{id:"d11",type:"sale",title:"Rasenmäher (Benzin)",cat:"werkzeug",price:150,loc:"Wels",emoji:"🌿",desc:"Zuverlässiger Mäher, 46 cm Schnittbreite, mit Fangkorb. Frisch gewartet."},
+{id:"d12",type:"rent",title:"SUP-Board Set",cat:"freizeit",price:30,unit:"tag",loc:"Salzburg",emoji:"🏄",desc:"Aufblasbares Stand-up-Paddle-Board mit Paddel, Pumpe und Rucksack."}
+];
+const K="marketspace_v1";
+function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
+let S=Object.assign({mine:[],orders:[],bookings:[],sold:[]},load());
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+let mode="",draftType="sale";
+const $=id=>document.getElementById(id);
+const eur=n=>n.toLocaleString("de-AT",{style:"currency",currency:"EUR",minimumFractionDigits:0,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all=()=>[...S.mine,...DEMO];
+const byId=id=>all().find(x=>x.id===id);
+const today=()=>new Date().toISOString().slice(0,10);
+const days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+function thumb(x,cls){const img=x.img?` style="background-image:url('${esc(x.img)}')"`:"";return `<div class="thumb ${x.type==="rent"?"rent":""} ${cls||""}"${img}>${x.img?"":x.emoji||"📦"}<span class="tag ${x.type}">${x.type==="rent"?"Zu mieten":"Zu kaufen"}</span></div>`}
+function priceTxt(x){return x.type==="rent"?`${eur(x.price)} <small>/ ${UNITS[x.unit][0]}</small>`:eur(x.price)}
+
+Object.entries(CATS).forEach(([k,v])=>$("cat").insertAdjacentHTML("beforeend",`<option value="${k}">${v}</option>`));
+$("modes").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;mode=b.dataset.m;document.querySelectorAll("#modes .chip").forEach(c=>c.classList.toggle("on",c===b));render()};
+
+function render(){
+ const q=$("q").value.trim().toLowerCase(),c=$("cat").value,s=$("sort").value;
+ let L=all().filter(x=>(!mode||x.type===mode)&&(!c||x.cat===c)&&(!q||(x.title+" "+x.desc+" "+x.loc).toLowerCase().includes(q)));
+ const perDay=x=>x.type==="rent"?x.price/UNITS[x.unit][1]:x.price;
+ if(s==="asc")L.sort((a,b)=>perDay(a)-perDay(b));if(s==="desc")L.sort((a,b)=>perDay(b)-perDay(a));
+ $("grid").innerHTML=L.length?L.map(x=>`<div class="card ${S.sold.includes(x.id)?"sold":""}" onclick="openItem('${x.id}')">${thumb(x)}<div class="cbody"><div class="ctitle">${esc(x.title)}</div><div class="cmeta">📍 ${esc(x.loc)} · ${CATS[x.cat]}</div><div class="price">${S.sold.includes(x.id)?"Verkauft":priceTxt(x)}</div></div></div>`).join(""):`<div class="empty">Keine Angebote gefunden. Versuch es mit einem anderen Suchbegriff – oder <a href="#" onclick="openNew();return false">inseriere selbst etwas</a>.</div>`;
+ const n=S.orders.length+S.bookings.length+S.mine.length;$("cnt").hidden=!n;$("cnt").textContent=n;
+}
+function openM(h){$("modal").innerHTML=`<button class="x" onclick="closeM()" aria-label="Schließen">✕</button>`+h;$("ov").classList.add("on");document.body.style.overflow="hidden"}
+function closeM(){$("ov").classList.remove("on");document.body.style.overflow=""}
+addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+
+function openItem(id){
+ const x=byId(id);if(!x)return;const sold=S.sold.includes(id);
+ let act;
+ if(x.type==="sale"){act=sold?`<div class="box">Dieser Artikel wurde bereits verkauft.</div>`:`<div class="box"><div class="sum t"><span>Preis</span><span>${eur(x.price)}</span></div></div><button class="btn acc" style="width:100%" onclick="buy('${id}')">Jetzt kaufen</button>`}
+ else{
+  const bk=S.bookings.filter(b=>b.item===id);
+  act=`<div class="box"><div class="row"><div class="f"><label>Von</label><input type="date" id="d1" min="${today()}" onchange="calc('${id}')"></div><div class="f"><label>Bis</label><input type="date" id="d2" min="${today()}" onchange="calc('${id}')"></div></div><div id="calc" class="cmeta">Wähle einen Zeitraum, um den Mietpreis zu berechnen.</div>${bk.length?`<div class="booked">Bereits belegt: ${bk.map(b=>fmt(b.from)+" – "+fmt(b.to)).join(", ")}</div>`:""}</div><button class="btn org" style="width:100%" id="rentBtn" disabled onclick="rent('${id}')">Mieten</button>`;
+ }
+ openM(`${thumb(x,"dthumb")}<h3>${esc(x.title)}</h3><div class="cmeta">📍 ${esc(x.loc)} · ${CATS[x.cat]}${x.own?" · Dein Inserat":""}</div><div class="price" style="font-size:1.5rem">${priceTxt(x)}</div><p style="margin-top:10px">${esc(x.desc)}</p>${x.own?`<div class="box">Das ist dein eigenes Inserat.</div><button class="btn ghost" onclick="delMine('${id}')">Inserat löschen</button>`:act}`);
+}
+const fmt=d=>new Date(d).toLocaleDateString("de-AT");
+function quote(x,a,b){const n=days(a,b),u=UNITS[x.unit][1],perDay=x.price/u;
+ // günstigste Kombination: volle Einheiten + Resttage zum Tagessatz, gedeckelt auf eine weitere Einheit
+ const full=Math.floor(n/u),rest=n-full*u;const total=full*x.price+Math.min(rest*perDay,rest?x.price:0);return{n,total:Math.round(total*100)/100}}
+function overlap(id,a,b){return S.bookings.some(k=>k.item===id&&a<=k.to&&b>=k.from)}
+function calc(id){const x=byId(id),a=$("d1").value,b=$("d2").value,btn=$("rentBtn"),c=$("calc");btn.disabled=true;
+ if(a&&!$("d2").value){$("d2").min=a}
+ if(!a||!b)return;if(b<a){c.innerHTML=`<div class="err">Das Enddatum muss nach dem Startdatum liegen.</div>`;return}
+ if(overlap(id,a,b)){c.innerHTML=`<div class="err">In diesem Zeitraum ist der Artikel bereits vermietet.</div>`;return}
+ const q=quote(x,a,b),fee=Math.round(q.total*.05*100)/100;
+ c.innerHTML=`<div class="sum"><span>${q.n} ${q.n===1?"Tag":"Tage"} (Tarif: ${eur(x.price)} / ${UNITS[x.unit][0]})</span><span>${eur(q.total)}</span></div><div class="sum"><span>Servicegebühr (5 %)</span><span>${eur(fee)}</span></div><div class="sum t"><span>Gesamt</span><span>${eur(q.total+fee)}</span></div>`;btn.disabled=false}
+function buy(id){const x=byId(id);S.orders.unshift({item:id,title:x.title,emoji:x.emoji,price:x.price,date:today()});S.sold.push(id);save();render();closeM();toast("✅ Gekauft! Du findest den Kauf unter „Meine Aktivitäten“.")}
+function rent(id){const x=byId(id),a=$("d1").value,b=$("d2").value;if(!a||!b||b<a||overlap(id,a,b))return;const q=quote(x,a,b);S.bookings.unshift({item:id,title:x.title,emoji:x.emoji,from:a,to:b,total:Math.round(q.total*1.05*100)/100});save();render();closeM();toast("📅 Gebucht! "+fmt(a)+" – "+fmt(b))}
+
+function openNew(){
+ openM(`<h3>Neues Inserat</h3><div class="seg"><button id="tS" onclick="setT('sale')">🛒 Verkaufen</button><button id="tR" class="r" onclick="setT('rent')">📅 Vermieten</button></div>
+ <form id="nf" onsubmit="addItem(event)">
+ <div class="f"><label>Titel *</label><input name="title" required maxlength="80" placeholder="z. B. Werkzeugkoffer, 120-teilig"></div>
+ <div class="row"><div class="f"><label>Kategorie *</label><select name="cat" required>${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div><div class="f"><label>Ort *</label><input name="loc" required maxlength="40" placeholder="z. B. Wien"></div></div>
+ <div class="row"><div class="f"><label id="pl">Preis (€) *</label><input name="price" type="number" min="0.5" step="0.5" required placeholder="0"></div><div class="f" id="uf"><label>Abrechnung pro</label><select name="unit"><option value="tag">Tag</option><option value="woche">Woche</option><option value="monat">Monat</option></select></div></div>
+ <div class="row"><div class="f"><label>Symbol</label><select name="emoji">${"📦 🔨 🚲 📷 🎮 🪑 🧥 ⛺ 🏄 📽️ 🛵 🎸 💻 📚 🧸 🌿".split(" ").map(e=>`<option>${e}</option>`).join("")}</select></div><div class="f"><label>Bild-URL (optional)</label><input name="img" type="url" placeholder="https://…"></div></div>
+ <div class="f"><label>Beschreibung *</label><textarea name="desc" rows="4" required maxlength="800" placeholder="Zustand, Zubehör, Abholung …"></textarea></div>
+ <button class="btn acc" style="width:100%">Inserat veröffentlichen</button></form>`);setT(draftType)}
+function setT(t){draftType=t;$("tS").classList.toggle("on",t==="sale");$("tR").classList.toggle("on",t==="rent");$("uf").style.display=t==="rent"?"":"none";$("pl").textContent=t==="rent"?"Mietpreis (€) *":"Verkaufspreis (€) *"}
+function addItem(e){e.preventDefault();const f=new FormData(e.target),o=Object.fromEntries(f);
+ const it={id:"u"+Date.now(),own:true,type:draftType,title:o.title.trim(),cat:o.cat,loc:o.loc.trim(),price:+o.price,unit:draftType==="rent"?o.unit:undefined,emoji:o.emoji,img:/^https:\/\//.test(o.img)?o.img:"",desc:o.desc.trim()};
+ S.mine.unshift(it);save();mode="";document.querySelectorAll("#modes .chip").forEach((c,i)=>c.classList.toggle("on",i===0));render();closeM();toast("🎉 Dein Inserat ist online!");$("grid").scrollIntoView({behavior:"smooth"})}
+function delMine(id){S.mine=S.mine.filter(x=>x.id!==id);S.bookings=S.bookings.filter(b=>b.item!==id);save();render();closeM();toast("Inserat gelöscht")}
+
+let tab="orders";
+function openMine(t){tab=t||tab;const T={orders:"Käufe",bookings:"Mietbuchungen",mine:"Meine Inserate"};
+ let body;
+ if(tab==="orders")body=S.orders.length?S.orders.map((o,i)=>`<div class="li"><div class="e">${o.emoji||"📦"}</div><div class="m"><b>${esc(o.title)}</b><small>Gekauft am ${fmt(o.date)}</small></div><b>${eur(o.price)}</b></div>`).join(""):`<p class="cmeta">Noch keine Käufe.</p>`;
+ if(tab==="bookings")body=S.bookings.length?S.bookings.map((b,i)=>`<div class="li"><div class="e">${b.emoji||"📦"}</div><div class="m"><b>${esc(b.title)}</b><small>${fmt(b.from)} – ${fmt(b.to)} · ${eur(b.total)}</small></div><button class="lnk" onclick="cancelB(${i})">Stornieren</button></div>`).join(""):`<p class="cmeta">Noch keine Mietbuchungen.</p>`;
+ if(tab==="mine")body=S.mine.length?S.mine.map(x=>`<div class="li"><div class="e">${x.emoji}</div><div class="m"><b>${esc(x.title)}</b><small>${x.type==="rent"?"Vermietung":"Verkauf"} · ${S.bookings.filter(b=>b.item===x.id).length} Buchung(en)</small></div><b>${priceTxt(x)}</b></div>`).join(""):`<p class="cmeta">Du hast noch nichts inseriert. <a href="#" onclick="openNew();return false">Jetzt inserieren</a></p>`;
+ openM(`<h3>Meine Aktivitäten</h3><div class="tabs">${Object.entries(T).map(([k,v])=>`<button class="chip ${k===tab?"on":""}" onclick="openMine('${k}')">${v}</button>`).join("")}</div>${body}`)}
+function cancelB(i){S.bookings.splice(i,1);save();render();openMine("bookings");toast("Buchung storniert")}
+
+$("yr").textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
