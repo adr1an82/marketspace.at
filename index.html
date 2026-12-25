@@ -12,14 +12,16 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 button,input,select,textarea{font:inherit}
 header{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.nav{display:flex;align-items:center;gap:16px;height:64px}
+.nav{display:flex;align-items:center;gap:12px;height:64px}
 .logo{font-weight:800;font-size:1.3rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;cursor:pointer}
 .logo span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--accent);color:#fff;font-size:1rem}
 .nav .sp{flex:1}
+#acct{display:flex;gap:10px;align-items:center}
 .btn{border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:600;background:var(--ink);color:#fff;transition:transform .1s,opacity .2s}
-.btn:hover{opacity:.88}.btn:active{transform:scale(.97)}
+.btn:hover{opacity:.88}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5;cursor:default}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.acc{background:var(--accent)}.btn.org{background:var(--accent2)}
+.btn.acc{background:var(--accent)}.btn.org{background:var(--accent2)}.btn.full{width:100%}
+.av{width:40px;height:40px;border-radius:50%;border:0;background:var(--accent2);color:#fff;font-weight:700;cursor:pointer;flex:none}
 .badge{background:var(--accent2);color:#fff;border-radius:999px;font-size:.72rem;padding:1px 7px;margin-left:4px}
 .hero{padding:56px 0 28px}
 .hero h1{font-size:clamp(2rem,4.5vw,3.3rem);line-height:1.08;letter-spacing:-.03em;max-width:760px}
@@ -29,22 +31,24 @@ header{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.92);backdro
 .search input,.search select{padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0}
 .search input{flex:1 1 300px}
 .modes{display:flex;gap:8px;margin:28px 0 18px;flex-wrap:wrap}
-.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:.92rem}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:.92rem;color:var(--ink)}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding-bottom:60px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.thumb{aspect-ratio:4/3;display:grid;place-items:center;font-size:4rem;background:var(--soft);position:relative;background-size:cover;background-position:center}
+.thumb{aspect-ratio:4/3;display:grid;place-items:center;font-size:4rem;background:var(--soft);position:relative;overflow:hidden}
 .thumb.rent{background-color:var(--soft2)}
-.tag{position:absolute;top:10px;left:10px;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff;z-index:1}
 .tag.sale{color:var(--accent)}.tag.rent{color:var(--accent2)}
+.cnt{position:absolute;bottom:10px;right:10px;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;z-index:1}
 .cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .ctitle{font-weight:700}
 .cmeta{color:var(--muted);font-size:.86rem}
 .price{font-weight:800;font-size:1.15rem;margin-top:auto;padding-top:6px}
 .price small{font-weight:500;color:var(--muted);font-size:.85rem}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 0 60px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;padding:10px 0 60px}
 .how div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .how b{display:block;font-size:1.05rem;margin:8px 0 4px}
 .how p{color:var(--muted);font-size:.93rem}
@@ -54,40 +58,68 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .ov{position:fixed;inset:0;background:rgba(20,20,22,.5);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:40px 14px}
 .ov.on{display:flex}
 .modal{background:#fff;border-radius:18px;max-width:640px;width:100%;padding:26px;position:relative;animation:pop .18s ease}
+.modal.sm{max-width:440px}
 @keyframes pop{from{transform:translateY(10px);opacity:0}}
-.x{position:absolute;top:14px;right:14px;border:0;background:var(--bg);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1.1rem}
+.x{position:absolute;top:14px;right:14px;border:0;background:var(--bg);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1.1rem;z-index:2}
 .modal h3{font-size:1.4rem;margin-bottom:14px;padding-right:40px}
 .f{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
-.f label{font-weight:600;font-size:.88rem}
+.f>label{font-weight:600;font-size:.88rem}
 .f input,.f select,.f textarea{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.seg button{padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.seg button{padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700;color:var(--ink)}
 .seg button.on{border-color:var(--accent);background:var(--soft)}
 .seg button.on.r{border-color:var(--accent2);background:var(--soft2)}
-.dthumb{border-radius:12px;margin-bottom:16px;font-size:6rem}
+.seg.sm button{padding:8px;font-size:.9rem}
+.gal{margin-bottom:16px}
+.gal .thumb{border-radius:12px;font-size:6rem}
+.gal .strip{display:flex;gap:8px;margin-top:8px;overflow-x:auto}
+.gal .strip img{width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;flex:none}
+.gal .strip img.on{border-color:var(--accent)}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;cursor:pointer;color:var(--muted);font-size:.92rem;transition:border-color .15s,background .15s}
+.drop b{color:var(--ink)}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--soft)}
+.prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:8px}
+.prev div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid transparent;cursor:pointer}
+.prev div.first{border-color:var(--accent)}
+.prev img{width:100%;height:100%;object-fit:cover;display:block}
+.prev button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:.75rem;line-height:1}
+.prev span{position:absolute;left:0;right:0;bottom:0;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;text-align:center;padding:2px}
 .box{background:var(--bg);border-radius:12px;padding:14px;margin:14px 0}
-.sum{display:flex;justify-content:space-between;margin-top:6px}
+.sum{display:flex;justify-content:space-between;margin-top:6px;gap:10px}
 .sum.t{font-weight:800;font-size:1.1rem;border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
-.err{color:#b91c1c;font-size:.88rem;margin-top:6px}
+.err{color:#b91c1c;font-size:.88rem;margin:4px 0 8px}
+.err:empty{display:none}
+.hint{font-size:.8rem;color:var(--muted)}
 .booked{font-size:.85rem;color:var(--muted);margin-top:8px}
 .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.li .e{font-size:2rem;width:48px;text-align:center}
-.li .m{flex:1}.li .m small{color:var(--muted);display:block}
+.li .e{font-size:2rem;width:48px;height:48px;text-align:center;flex:none;border-radius:8px;overflow:hidden}
+.li .e img{width:100%;height:100%;object-fit:cover}
+.li .m{flex:1;min-width:0}.li .m small{color:var(--muted);display:block}
 .lnk{border:0;background:none;color:#b91c1c;cursor:pointer;font-size:.85rem}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;transition:transform .25s;z-index:60;font-weight:600}
+.link{border:0;background:none;color:var(--accent);cursor:pointer;font-weight:600;padding:0;font-size:.9rem}
+.pw{position:relative}
+.pw input{padding-right:92px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;color:var(--accent);font-size:.82rem;font-weight:600}
+.meter{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;width:0;transition:width .2s,background .2s}
+.chk{display:flex;gap:8px;align-items:center;font-size:.9rem;margin:4px 0 14px;cursor:pointer}
+.alt{text-align:center;font-size:.9rem;color:var(--muted);margin-top:14px}
+.note{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:.88rem;margin-bottom:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;transition:transform .25s;z-index:60;font-weight:600;max-width:92vw;text-align:center}
 .toast.on{transform:translateX(-50%) translateY(0)}
 .sold{opacity:.55}
-@media(max-width:560px){.row{grid-template-columns:1fr}.nav .hide{display:none}}
+@media(max-width:560px){.row{grid-template-columns:1fr}.hide{display:none}.nav .btn{padding:9px 14px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <div class="logo" onclick="scrollTo({top:0,behavior:'smooth'})"><span>M</span>Marketspace</div>
 <div class="sp"></div>
-<button class="btn ghost" onclick="openMine()">Meine Aktivitäten<span class="badge" id="cnt" hidden>0</span></button>
-<button class="btn acc" onclick="openNew()">+ Inserieren</button>
+<div id="acct"></div>
+<button class="btn acc" onclick="need(openNew,'Melde dich an, um ein Inserat zu erstellen.')">+ Inserieren</button>
 </div></header>
 
 <main class="wrap">
@@ -110,14 +142,15 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
 <h2 class="sec">So funktioniert's</h2>
 <div class="how">
-<div><span class="ic">📸</span><b>Inserat erstellen</b><p>Wähle „Verkaufen“ oder „Vermieten“, gib Preis und Beschreibung an – fertig in einer Minute.</p></div>
-<div><span class="ic">🛒</span><b>Kaufen</b><p>Finde ein Angebot, sieh dir die Details an und reserviere den Artikel mit einem Klick.</p></div>
+<div><span class="ic">👤</span><b>Konto erstellen</b><p>Registriere dich mit E-Mail-Adresse oder Telefonnummer und einem sicheren Passwort.</p></div>
+<div><span class="ic">📸</span><b>Inserat erstellen</b><p>Wähle „Verkaufen“ oder „Vermieten“, lade Fotos aus deiner Galerie oder deinen Dateien hoch und gib einen Preis an.</p></div>
+<div><span class="ic">🛒</span><b>Kaufen</b><p>Finde ein Angebot, sieh dir Fotos und Details an und kaufe den Artikel mit einem Klick.</p></div>
 <div><span class="ic">📅</span><b>Mieten</b><p>Wähle Start- und Enddatum – der Gesamtpreis wird automatisch berechnet, belegte Zeiträume sind gesperrt.</p></div>
 <div><span class="ic">💶</span><b>Vermieten</b><p>Lege einen Preis pro Tag, Woche oder Monat fest und verdiene mit Dingen, die sonst nur herumliegen.</p></div>
 </div>
 </main>
 
-<footer><div class="wrap">© <span id="yr"></span> Marketspace · Demo-Marktplatz. Die Beispielangebote sind erfunden; Inserate, Käufe und Buchungen werden nur lokal in deinem Browser gespeichert, es findet keine echte Zahlung statt.</div></footer>
+<footer><div class="wrap">© <span id="yr"></span> Marketspace · Demo-Marktplatz. Die Beispielangebote sind erfunden. Konten, Inserate, Fotos, Käufe und Buchungen werden nur lokal in diesem Browser gespeichert (Passwörter verschlüsselt als Hash); es findet keine echte Zahlung statt.</div></footer>
 
 <div class="ov" id="ov" onclick="if(event.target===this)closeM()"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
@@ -139,20 +172,30 @@ const DEMO=[
 {id:"d11",type:"sale",title:"Rasenmäher (Benzin)",cat:"werkzeug",price:150,loc:"Wels",emoji:"🌿",desc:"Zuverlässiger Mäher, 46 cm Schnittbreite, mit Fangkorb. Frisch gewartet."},
 {id:"d12",type:"rent",title:"SUP-Board Set",cat:"freizeit",price:30,unit:"tag",loc:"Salzburg",emoji:"🏄",desc:"Aufblasbares Stand-up-Paddle-Board mit Paddel, Pumpe und Rucksack."}
 ];
-const K="marketspace_v1";
-function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
-let S=Object.assign({mine:[],orders:[],bookings:[],sold:[]},load());
-function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-let mode="",draftType="sale";
+const DK="marketspace_v2",UK="marketspace_users",SK="marketspace_session",MAXIMG=6;
+function rd(st,k,d){try{const v=JSON.parse(st.getItem(k));return v==null?d:v}catch(e){return d}}
+function wr(st,k,v){try{st.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function rm(st,k){try{st.removeItem(k)}catch(e){}}
+let G=Object.assign({listings:[],orders:[],bookings:[],sold:[]},rd(localStorage,DK,{}));
+let USERS=rd(localStorage,UK,[]);
+let ME=USERS.find(u=>u.id===(rd(localStorage,SK,null)||rd(sessionStorage,SK,null)))||null;
+const save=()=>wr(localStorage,DK,G);
+const saveUsers=()=>wr(localStorage,UK,USERS);
+let mode="",draftType="sale",draftImgs=[],pending=null,CUR=null,fails=0,lockUntil=0,regType="email";
 const $=id=>document.getElementById(id);
 const eur=n=>n.toLocaleString("de-AT",{style:"currency",currency:"EUR",minimumFractionDigits:0,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const all=()=>[...S.mine,...DEMO];
+const all=()=>[...G.listings,...DEMO];
 const byId=id=>all().find(x=>x.id===id);
 const today=()=>new Date().toISOString().slice(0,10);
 const days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
-function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
-function thumb(x,cls){const img=x.img?` style="background-image:url('${esc(x.img)}')"`:"";return `<div class="thumb ${x.type==="rent"?"rent":""} ${cls||""}"${img}>${x.img?"":x.emoji||"📦"}<span class="tag ${x.type}">${x.type==="rent"?"Zu mieten":"Zu kaufen"}</span></div>`}
+const fmt=d=>new Date(d).toLocaleDateString("de-AT");
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const mine=x=>ME&&x.uid===ME.id;
+const initials=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2800)}
+function thumb(x,cls){const im=x.imgs&&x.imgs.length;return `<div class="thumb ${x.type==="rent"?"rent":""} ${cls||""}">${im?`<img src="${x.imgs[0]}" alt="" id="${cls?"gmain":""}">`:x.emoji||"📦"}<span class="tag ${x.type}">${x.type==="rent"?"Zu mieten":"Zu kaufen"}</span>${im>1&&!cls?`<span class="cnt">📷 ${im}</span>`:""}</div>`}
+const mini=x=>x.img?`<img src="${x.img}" alt="">`:(x.emoji||"📦");
 function priceTxt(x){return x.type==="rent"?`${eur(x.price)} <small>/ ${UNITS[x.unit][0]}</small>`:eur(x.price)}
 
 Object.entries(CATS).forEach(([k,v])=>$("cat").insertAdjacentHTML("beforeend",`<option value="${k}">${v}</option>`));
@@ -163,60 +206,158 @@ function render(){
  let L=all().filter(x=>(!mode||x.type===mode)&&(!c||x.cat===c)&&(!q||(x.title+" "+x.desc+" "+x.loc).toLowerCase().includes(q)));
  const perDay=x=>x.type==="rent"?x.price/UNITS[x.unit][1]:x.price;
  if(s==="asc")L.sort((a,b)=>perDay(a)-perDay(b));if(s==="desc")L.sort((a,b)=>perDay(b)-perDay(a));
- $("grid").innerHTML=L.length?L.map(x=>`<div class="card ${S.sold.includes(x.id)?"sold":""}" onclick="openItem('${x.id}')">${thumb(x)}<div class="cbody"><div class="ctitle">${esc(x.title)}</div><div class="cmeta">📍 ${esc(x.loc)} · ${CATS[x.cat]}</div><div class="price">${S.sold.includes(x.id)?"Verkauft":priceTxt(x)}</div></div></div>`).join(""):`<div class="empty">Keine Angebote gefunden. Versuch es mit einem anderen Suchbegriff – oder <a href="#" onclick="openNew();return false">inseriere selbst etwas</a>.</div>`;
- const n=S.orders.length+S.bookings.length+S.mine.length;$("cnt").hidden=!n;$("cnt").textContent=n;
+ $("grid").innerHTML=L.length?L.map(x=>`<div class="card ${G.sold.includes(x.id)?"sold":""}" onclick="openItem('${x.id}')">${thumb(x)}<div class="cbody"><div class="ctitle">${esc(x.title)}</div><div class="cmeta">📍 ${esc(x.loc)} · ${CATS[x.cat]}${mine(x)?" · Dein Inserat":""}</div><div class="price">${G.sold.includes(x.id)?"Verkauft":priceTxt(x)}</div></div></div>`).join(""):`<div class="empty">Keine Angebote gefunden. Versuch es mit einem anderen Suchbegriff – oder <a href="#" onclick="need(openNew);return false">inseriere selbst etwas</a>.</div>`;
+ renderHeader();
 }
-function openM(h){$("modal").innerHTML=`<button class="x" onclick="closeM()" aria-label="Schließen">✕</button>`+h;$("ov").classList.add("on");document.body.style.overflow="hidden"}
+function renderHeader(){
+ if(!ME){$("acct").innerHTML=`<button class="btn ghost" onclick="openAuth('login')">Anmelden</button>`;return}
+ const n=G.orders.filter(o=>o.uid===ME.id).length+G.bookings.filter(b=>b.uid===ME.id).length+G.listings.filter(l=>l.uid===ME.id).length;
+ $("acct").innerHTML=`<button class="btn ghost hide" onclick="openMine('orders')">Meine Aktivitäten${n?`<span class="badge">${n}</span>`:""}</button><button class="av" onclick="openMine('konto')" title="Mein Konto: ${esc(ME.name)}">${esc(initials(ME.name))}</button>`;
+}
+function openM(h,small){const m=$("modal");m.className="modal"+(small?" sm":"");m.innerHTML=`<button class="x" onclick="closeM()" aria-label="Schließen">✕</button>`+h;$("ov").classList.add("on");document.body.style.overflow="hidden"}
 function closeM(){$("ov").classList.remove("on");document.body.style.overflow=""}
 addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+function need(fn,msg){if(ME)return fn();openAuth("login",fn,msg||"Bitte melde dich an, um fortzufahren.")}
+
+function openAuth(view,then,msg){if(then!==undefined)pending=then;
+ const note=msg?`<div class="note">${esc(msg)}</div>`:"";
+ if(view==="login"){
+  openM(`<h3>Anmelden</h3>${note}<form onsubmit="doLogin(event)" novalidate>
+  <div class="f"><label for="li">E-Mail oder Telefonnummer</label><input id="li" autocomplete="username" inputmode="email" placeholder="name@beispiel.at oder +43 664 …" required></div>
+  <div class="f"><label for="lp">Passwort</label><div class="pw"><input id="lp" type="password" autocomplete="current-password" required><button type="button" onclick="tg(this)">Anzeigen</button></div></div>
+  <label class="chk"><input type="checkbox" id="lr" checked> Angemeldet bleiben</label>
+  <div class="err" id="le"></div>
+  <button class="btn acc full" id="lb">Anmelden</button></form>
+  <div class="alt"><button class="link" onclick="forgot()">Passwort vergessen?</button></div>
+  <div class="alt">Noch kein Konto? <button class="link" onclick="openAuth('register')">Konto erstellen</button></div>`,true);
+  setTimeout(()=>$("li")&&$("li").focus(),50);
+ }else{
+  openM(`<h3>Konto erstellen</h3>${note}<form onsubmit="doRegister(event)" novalidate>
+  <div class="f"><label for="rn">Name</label><input id="rn" autocomplete="name" maxlength="50" placeholder="Vor- und Nachname" required></div>
+  <div class="f"><label>Registrieren mit</label><div class="seg sm" style="margin:0"><button type="button" id="rtE" onclick="setReg('email')">✉️ E-Mail</button><button type="button" id="rtP" onclick="setReg('phone')">📱 Telefonnummer</button></div></div>
+  <div class="f"><label for="ri" id="ril">E-Mail-Adresse</label><input id="ri" required></div>
+  <div class="f"><label for="rp">Passwort</label><div class="pw"><input id="rp" type="password" autocomplete="new-password" oninput="meter(this.value)" required><button type="button" onclick="tg(this)">Anzeigen</button></div><div class="meter"><i id="mi"></i></div><div class="hint" id="mh">Mindestens 8 Zeichen, mit Buchstaben und Zahlen.</div></div>
+  <div class="f"><label for="rp2">Passwort wiederholen</label><div class="pw"><input id="rp2" type="password" autocomplete="new-password" required><button type="button" onclick="tg(this)">Anzeigen</button></div></div>
+  <div class="err" id="re"></div>
+  <button class="btn acc full" id="rb">Konto erstellen</button></form>
+  <div class="alt">Schon registriert? <button class="link" onclick="openAuth('login')">Anmelden</button></div>`,true);
+  setReg(regType);setTimeout(()=>$("rn")&&$("rn").focus(),50);
+ }
+}
+function tg(b){const i=b.previousElementSibling;i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Anzeigen":"Verbergen"}
+function setReg(t){regType=t;$("rtE").classList.toggle("on",t==="email");$("rtP").classList.toggle("on",t==="phone");const i=$("ri");
+ if(t==="email"){i.type="email";i.autocomplete="email";i.inputMode="email";i.placeholder="name@beispiel.at";$("ril").textContent="E-Mail-Adresse"}
+ else{i.type="tel";i.autocomplete="tel";i.inputMode="tel";i.placeholder="+43 664 1234567";$("ril").textContent="Telefonnummer"}}
+function strength(v){let s=0;if(v.length>=8)s++;if(v.length>=12)s++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;return s}
+function meter(v){const s=strength(v),C=["#dc2626","#dc2626","#f59e0b","#eab308","#16a34a","#0f766e"],T=["Sehr schwach","Schwach","Mittel","Gut","Stark","Sehr stark"];
+ $("mi").style.width=(v?Math.max(s,1)*20:0)+"%";$("mi").style.background=C[s];$("mh").textContent=v?"Passwortstärke: "+T[s]:"Mindestens 8 Zeichen, mit Buchstaben und Zahlen."}
+const normEmail=s=>s.trim().toLowerCase();
+function normPhone(s){let p=s.trim().replace(/[\s\-\/().]/g,"");if(p.startsWith("00"))p="+"+p.slice(2);else if(p.startsWith("0"))p="+43"+p.slice(1);return p}
+const okEmail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+const okPhone=s=>/^\+?\d{7,15}$/.test(s);
+function ident(s){return s.includes("@")?{type:"email",v:normEmail(s)}:{type:"phone",v:normPhone(s)}}
+async function hashPw(pw,salt){const enc=new TextEncoder();const key=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:150000,hash:"SHA-256"},key,256);return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+function newSalt(){return [...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("")}
+function startSession(u,remember){ME=u;rm(localStorage,SK);rm(sessionStorage,SK);wr(remember?localStorage:sessionStorage,SK,u.id)}
+function afterAuth(){closeM();render();if(pending){const p=pending;pending=null;p()}}
+async function doLogin(e){e.preventDefault();const err=$("le"),btn=$("lb");err.textContent="";
+ if(Date.now()<lockUntil){err.textContent=`Zu viele Fehlversuche. Bitte warte ${Math.ceil((lockUntil-Date.now())/1000)} Sekunden.`;return}
+ const raw=$("li").value,pw=$("lp").value;if(!raw.trim()||!pw){err.textContent="Bitte E-Mail bzw. Telefonnummer und Passwort eingeben.";return}
+ const d=ident(raw),u=USERS.find(x=>x.type===d.type&&x.ident===d.v);
+ btn.disabled=true;btn.textContent="Wird geprüft …";
+ const ok=u&&await hashPw(pw,u.salt)===u.hash;
+ btn.disabled=false;btn.textContent="Anmelden";
+ if(!ok){fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0}err.textContent="E-Mail/Telefonnummer oder Passwort ist falsch.";$("lp").value="";$("lp").focus();return}
+ fails=0;startSession(u,$("lr").checked);toast("👋 Willkommen zurück, "+u.name.split(" ")[0]+"!");afterAuth()}
+async function doRegister(e){e.preventDefault();const err=$("re"),btn=$("rb");err.textContent="";
+ const name=$("rn").value.trim(),raw=$("ri").value,pw=$("rp").value,pw2=$("rp2").value;
+ const v=regType==="email"?normEmail(raw):normPhone(raw);
+ if(name.length<2)return err.textContent="Bitte gib deinen Namen ein.";
+ if(regType==="email"&&!okEmail(v))return err.textContent="Bitte gib eine gültige E-Mail-Adresse ein.";
+ if(regType==="phone"&&!okPhone(v))return err.textContent="Bitte gib eine gültige Telefonnummer ein, z. B. +43 664 1234567.";
+ if(USERS.some(u=>u.type===regType&&u.ident===v))return err.textContent=regType==="email"?"Für diese E-Mail-Adresse gibt es bereits ein Konto.":"Für diese Telefonnummer gibt es bereits ein Konto.";
+ if(pw.length<8||!/[A-Za-z]/.test(pw)||!/\d/.test(pw))return err.textContent="Das Passwort braucht mindestens 8 Zeichen, mit Buchstaben und Zahlen.";
+ if(pw!==pw2)return err.textContent="Die Passwörter stimmen nicht überein.";
+ btn.disabled=true;btn.textContent="Konto wird erstellt …";
+ const salt=newSalt(),u={id:"u"+uid(),name,type:regType,ident:v,salt,hash:await hashPw(pw,salt),created:today()};
+ USERS.push(u);if(!saveUsers()){USERS.pop();btn.disabled=false;btn.textContent="Konto erstellen";return err.textContent="Konto konnte nicht gespeichert werden (Browser-Speicher voll oder gesperrt)."}
+ startSession(u,true);toast("🎉 Konto erstellt – willkommen, "+name.split(" ")[0]+"!");afterAuth()}
+function forgot(){openM(`<h3>Passwort vergessen?</h3><p>In dieser Demo-Version gibt es noch keinen E-Mail- oder SMS-Versand. Ein vergessenes Passwort kann daher nicht zurückgesetzt werden – du kannst aber jederzeit ein neues Konto erstellen.</p><div class="alt"><button class="link" onclick="openAuth('login')">Zurück zur Anmeldung</button></div>`,true)}
+function logout(){ME=null;rm(localStorage,SK);rm(sessionStorage,SK);closeM();render();toast("Du bist abgemeldet.")}
+function delAccount(b){if(!b.dataset.c){b.dataset.c=1;b.textContent="Wirklich löschen? Nochmal klicken";b.style.color="#b91c1c";b.style.borderColor="#b91c1c";return}
+ const id=ME.id,ids=G.listings.filter(l=>l.uid===id).map(l=>l.id);
+ G.listings=G.listings.filter(l=>l.uid!==id);G.bookings=G.bookings.filter(k=>k.uid!==id&&!ids.includes(k.item));G.orders=G.orders.filter(o=>o.uid!==id);G.sold=G.sold.filter(s=>!ids.includes(s));
+ USERS=USERS.filter(u=>u.id!==id);saveUsers();save();logout();toast("Dein Konto wurde gelöscht.")}
 
 function openItem(id){
- const x=byId(id);if(!x)return;const sold=S.sold.includes(id);
+ const x=byId(id);if(!x)return;CUR=x;const sold=G.sold.includes(id),own=mine(x);
  let act;
- if(x.type==="sale"){act=sold?`<div class="box">Dieser Artikel wurde bereits verkauft.</div>`:`<div class="box"><div class="sum t"><span>Preis</span><span>${eur(x.price)}</span></div></div><button class="btn acc" style="width:100%" onclick="buy('${id}')">Jetzt kaufen</button>`}
- else{
-  const bk=S.bookings.filter(b=>b.item===id);
-  act=`<div class="box"><div class="row"><div class="f"><label>Von</label><input type="date" id="d1" min="${today()}" onchange="calc('${id}')"></div><div class="f"><label>Bis</label><input type="date" id="d2" min="${today()}" onchange="calc('${id}')"></div></div><div id="calc" class="cmeta">Wähle einen Zeitraum, um den Mietpreis zu berechnen.</div>${bk.length?`<div class="booked">Bereits belegt: ${bk.map(b=>fmt(b.from)+" – "+fmt(b.to)).join(", ")}</div>`:""}</div><button class="btn org" style="width:100%" id="rentBtn" disabled onclick="rent('${id}')">Mieten</button>`;
- }
- openM(`${thumb(x,"dthumb")}<h3>${esc(x.title)}</h3><div class="cmeta">📍 ${esc(x.loc)} · ${CATS[x.cat]}${x.own?" · Dein Inserat":""}</div><div class="price" style="font-size:1.5rem">${priceTxt(x)}</div><p style="margin-top:10px">${esc(x.desc)}</p>${x.own?`<div class="box">Das ist dein eigenes Inserat.</div><button class="btn ghost" onclick="delMine('${id}')">Inserat löschen</button>`:act}`);
+ if(own)act=`<div class="box">Das ist dein eigenes Inserat${x.type==="rent"?` · ${G.bookings.filter(b=>b.item===id).length} Buchung(en)`:""}${sold?" · verkauft":""}.</div><button class="btn ghost" onclick="delMine('${id}')">Inserat löschen</button>`;
+ else if(x.type==="sale"){const byMe=ME&&G.orders.some(o=>o.item===id&&o.uid===ME.id);
+  act=sold?`<div class="box">${byMe?"✅ Du hast diesen Artikel gekauft.":"Dieser Artikel wurde bereits verkauft."}</div>`:`<div class="box"><div class="sum t" style="margin:0;border:0;padding:0"><span>Preis</span><span>${eur(x.price)}</span></div></div><button class="btn acc full" onclick="need(()=>buy('${id}'),'Melde dich an, um diesen Artikel zu kaufen.')">Jetzt kaufen</button>`}
+ else{const bk=G.bookings.filter(b=>b.item===id);
+  act=`<div class="box"><div class="row"><div class="f"><label>Von</label><input type="date" id="d1" min="${today()}" onchange="calc('${id}')"></div><div class="f"><label>Bis</label><input type="date" id="d2" min="${today()}" onchange="calc('${id}')"></div></div><div id="calc" class="cmeta">Wähle einen Zeitraum, um den Mietpreis zu berechnen.</div>${bk.length?`<div class="booked">Bereits belegt: ${bk.map(b=>fmt(b.from)+" – "+fmt(b.to)).join(", ")}</div>`:""}</div><button class="btn org full" id="rentBtn" disabled onclick="rentClick('${id}')">Mieten</button>`}
+ const im=x.imgs||[];
+ openM(`<div class="gal">${thumb(x,"big")}${im.length>1?`<div class="strip">${im.map((s,i)=>`<img src="${s}" alt="Bild ${i+1}" class="${i?"":"on"}" onclick="gal(${i},this)">`).join("")}</div>`:""}</div><h3>${esc(x.title)}</h3><div class="cmeta">📍 ${esc(x.loc)} · ${CATS[x.cat]}${x.seller?" · Anbieter: "+esc(x.seller):""}</div><div class="price" style="font-size:1.5rem">${priceTxt(x)}</div><p style="margin-top:10px;white-space:pre-line">${esc(x.desc)}</p>${act}`);
 }
-const fmt=d=>new Date(d).toLocaleDateString("de-AT");
-function quote(x,a,b){const n=days(a,b),u=UNITS[x.unit][1],perDay=x.price/u;
- // günstigste Kombination: volle Einheiten + Resttage zum Tagessatz, gedeckelt auf eine weitere Einheit
- const full=Math.floor(n/u),rest=n-full*u;const total=full*x.price+Math.min(rest*perDay,rest?x.price:0);return{n,total:Math.round(total*100)/100}}
-function overlap(id,a,b){return S.bookings.some(k=>k.item===id&&a<=k.to&&b>=k.from)}
+function gal(i,el){$("gmain").src=CUR.imgs[i];el.parentNode.querySelectorAll("img").forEach(m=>m.classList.toggle("on",m===el))}
+function quote(x,a,b){const n=days(a,b),u=UNITS[x.unit][1],perDay=x.price/u;const full=Math.floor(n/u),rest=n-full*u;const total=full*x.price+Math.min(rest*perDay,rest?x.price:0);return{n,total:Math.round(total*100)/100}}
+function overlap(id,a,b){return G.bookings.some(k=>k.item===id&&a<=k.to&&b>=k.from)}
 function calc(id){const x=byId(id),a=$("d1").value,b=$("d2").value,btn=$("rentBtn"),c=$("calc");btn.disabled=true;
- if(a&&!$("d2").value){$("d2").min=a}
+ if(a)$("d2").min=a;
  if(!a||!b)return;if(b<a){c.innerHTML=`<div class="err">Das Enddatum muss nach dem Startdatum liegen.</div>`;return}
  if(overlap(id,a,b)){c.innerHTML=`<div class="err">In diesem Zeitraum ist der Artikel bereits vermietet.</div>`;return}
  const q=quote(x,a,b),fee=Math.round(q.total*.05*100)/100;
  c.innerHTML=`<div class="sum"><span>${q.n} ${q.n===1?"Tag":"Tage"} (Tarif: ${eur(x.price)} / ${UNITS[x.unit][0]})</span><span>${eur(q.total)}</span></div><div class="sum"><span>Servicegebühr (5 %)</span><span>${eur(fee)}</span></div><div class="sum t"><span>Gesamt</span><span>${eur(q.total+fee)}</span></div>`;btn.disabled=false}
-function buy(id){const x=byId(id);S.orders.unshift({item:id,title:x.title,emoji:x.emoji,price:x.price,date:today()});S.sold.push(id);save();render();closeM();toast("✅ Gekauft! Du findest den Kauf unter „Meine Aktivitäten“.")}
-function rent(id){const x=byId(id),a=$("d1").value,b=$("d2").value;if(!a||!b||b<a||overlap(id,a,b))return;const q=quote(x,a,b);S.bookings.unshift({item:id,title:x.title,emoji:x.emoji,from:a,to:b,total:Math.round(q.total*1.05*100)/100});save();render();closeM();toast("📅 Gebucht! "+fmt(a)+" – "+fmt(b))}
+function buy(id){const x=byId(id);if(!x||G.sold.includes(id)||mine(x))return openItem(id);G.orders.unshift({id:"o"+uid(),uid:ME.id,item:id,title:x.title,emoji:x.emoji,img:x.imgs&&x.imgs[0],price:x.price,date:today()});G.sold.push(id);save();render();closeM();toast("✅ Gekauft! Du findest den Kauf unter „Meine Aktivitäten“.")}
+function rentClick(id){const a=$("d1").value,b=$("d2").value;need(()=>rent(id,a,b),"Melde dich an, um die Buchung abzuschließen.")}
+function rent(id,a,b){const x=byId(id);if(!a||!b||b<a||overlap(id,a,b)||mine(x))return openItem(id);const q=quote(x,a,b);G.bookings.unshift({id:"b"+uid(),uid:ME.id,item:id,title:x.title,emoji:x.emoji,img:x.imgs&&x.imgs[0],from:a,to:b,total:Math.round(q.total*1.05*100)/100});save();render();closeM();toast("📅 Gebucht! "+fmt(a)+" – "+fmt(b))}
 
-function openNew(){
+function openNew(){draftImgs=[];
  openM(`<h3>Neues Inserat</h3><div class="seg"><button id="tS" onclick="setT('sale')">🛒 Verkaufen</button><button id="tR" class="r" onclick="setT('rent')">📅 Vermieten</button></div>
  <form id="nf" onsubmit="addItem(event)">
+ <div class="f"><label>Fotos <span class="hint">(bis zu ${MAXIMG}, das erste ist das Titelbild)</span></label>
+ <label class="drop" id="drop" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault();this.classList.remove('over');addFiles(event.dataTransfer.files)">
+ <span style="font-size:1.8rem">📷</span><b>Bilder aus Galerie oder Dateien auswählen</b><span>oder hierher ziehen · JPG, PNG, WebP …</span>
+ <input type="file" id="fi" accept="image/*" multiple hidden onchange="addFiles(this.files);this.value=''"></label>
+ <div class="prev" id="prev"></div><div class="err" id="ie"></div></div>
  <div class="f"><label>Titel *</label><input name="title" required maxlength="80" placeholder="z. B. Werkzeugkoffer, 120-teilig"></div>
  <div class="row"><div class="f"><label>Kategorie *</label><select name="cat" required>${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div><div class="f"><label>Ort *</label><input name="loc" required maxlength="40" placeholder="z. B. Wien"></div></div>
  <div class="row"><div class="f"><label id="pl">Preis (€) *</label><input name="price" type="number" min="0.5" step="0.5" required placeholder="0"></div><div class="f" id="uf"><label>Abrechnung pro</label><select name="unit"><option value="tag">Tag</option><option value="woche">Woche</option><option value="monat">Monat</option></select></div></div>
- <div class="row"><div class="f"><label>Symbol</label><select name="emoji">${"📦 🔨 🚲 📷 🎮 🪑 🧥 ⛺ 🏄 📽️ 🛵 🎸 💻 📚 🧸 🌿".split(" ").map(e=>`<option>${e}</option>`).join("")}</select></div><div class="f"><label>Bild-URL (optional)</label><input name="img" type="url" placeholder="https://…"></div></div>
+ <div class="f"><label>Symbol <span class="hint">(wird angezeigt, wenn kein Foto vorhanden ist)</span></label><select name="emoji">${"📦 🔨 🚲 📷 🎮 🪑 🧥 ⛺ 🏄 📽️ 🛵 🎸 💻 📚 🧸 🌿".split(" ").map(e=>`<option>${e}</option>`).join("")}</select></div>
  <div class="f"><label>Beschreibung *</label><textarea name="desc" rows="4" required maxlength="800" placeholder="Zustand, Zubehör, Abholung …"></textarea></div>
- <button class="btn acc" style="width:100%">Inserat veröffentlichen</button></form>`);setT(draftType)}
+ <div class="err" id="ne"></div>
+ <button class="btn acc full" id="nb">Inserat veröffentlichen</button></form>`);setT(draftType)}
 function setT(t){draftType=t;$("tS").classList.toggle("on",t==="sale");$("tR").classList.toggle("on",t==="rent");$("uf").style.display=t==="rent"?"":"none";$("pl").textContent=t==="rent"?"Mietpreis (€) *":"Verkaufspreis (€) *"}
-function addItem(e){e.preventDefault();const f=new FormData(e.target),o=Object.fromEntries(f);
- const it={id:"u"+Date.now(),own:true,type:draftType,title:o.title.trim(),cat:o.cat,loc:o.loc.trim(),price:+o.price,unit:draftType==="rent"?o.unit:undefined,emoji:o.emoji,img:/^https:\/\//.test(o.img)?o.img:"",desc:o.desc.trim()};
- S.mine.unshift(it);save();mode="";document.querySelectorAll("#modes .chip").forEach((c,i)=>c.classList.toggle("on",i===0));render();closeM();toast("🎉 Dein Inserat ist online!");$("grid").scrollIntoView({behavior:"smooth"})}
-function delMine(id){S.mine=S.mine.filter(x=>x.id!==id);S.bookings=S.bookings.filter(b=>b.item!==id);save();render();closeM();toast("Inserat gelöscht")}
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=()=>{URL.revokeObjectURL(u);rej()};i.src=u})}
+async function shrink(file){const img=await loadImg(file),M=900,r=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight));
+ const c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*r);c.height=Math.round(img.naturalHeight*r);
+ const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.72)}
+async function addFiles(list){const files=[...list],e=$("ie");e.textContent="";let bad=0,over=0;
+ for(const f of files){if(draftImgs.length>=MAXIMG){over++;continue}
+  if(!f.type.startsWith("image/")&&!/\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(f.name)){bad++;continue}
+  try{draftImgs.push(await shrink(f));renderPrev()}catch(x){bad++}}
+ const m=[];if(bad)m.push(`${bad} Datei(en) konnten nicht als Bild gelesen werden (z. B. HEIC – bitte als JPG speichern).`);if(over)m.push(`Maximal ${MAXIMG} Bilder pro Inserat.`);e.textContent=m.join(" ")}
+function renderPrev(){$("prev").innerHTML=draftImgs.map((s,i)=>`<div class="${i?"":"first"}" onclick="cover(${i})" title="${i?"Als Titelbild verwenden":"Titelbild"}"><img src="${s}" alt="Bild ${i+1}"><button type="button" onclick="event.stopPropagation();rmImg(${i})" aria-label="Bild entfernen">✕</button>${i?"":"<span>Titelbild</span>"}</div>`).join("")}
+function rmImg(i){draftImgs.splice(i,1);renderPrev()}
+function cover(i){if(!i)return;draftImgs.unshift(draftImgs.splice(i,1)[0]);renderPrev()}
+function addItem(e){e.preventDefault();const o=Object.fromEntries(new FormData(e.target));
+ const it={id:"l"+uid(),uid:ME.id,seller:ME.name,type:draftType,title:o.title.trim(),cat:o.cat,loc:o.loc.trim(),price:+o.price,unit:draftType==="rent"?o.unit:undefined,emoji:o.emoji,imgs:draftImgs.slice(),desc:o.desc.trim()};
+ G.listings.unshift(it);
+ if(!save()){G.listings.shift();$("ne").textContent="Der Speicher deines Browsers ist voll. Bitte verwende weniger Fotos oder lösche alte Inserate.";return}
+ draftImgs=[];mode="";document.querySelectorAll("#modes .chip").forEach((c,i)=>c.classList.toggle("on",i===0));render();closeM();toast("🎉 Dein Inserat ist online!");$("grid").scrollIntoView({behavior:"smooth"})}
+function delMine(id){G.listings=G.listings.filter(x=>x.id!==id);G.bookings=G.bookings.filter(b=>b.item!==id);G.sold=G.sold.filter(s=>s!==id);save();render();closeM();toast("Inserat gelöscht")}
 
 let tab="orders";
-function openMine(t){tab=t||tab;const T={orders:"Käufe",bookings:"Mietbuchungen",mine:"Meine Inserate"};
- let body;
- if(tab==="orders")body=S.orders.length?S.orders.map((o,i)=>`<div class="li"><div class="e">${o.emoji||"📦"}</div><div class="m"><b>${esc(o.title)}</b><small>Gekauft am ${fmt(o.date)}</small></div><b>${eur(o.price)}</b></div>`).join(""):`<p class="cmeta">Noch keine Käufe.</p>`;
- if(tab==="bookings")body=S.bookings.length?S.bookings.map((b,i)=>`<div class="li"><div class="e">${b.emoji||"📦"}</div><div class="m"><b>${esc(b.title)}</b><small>${fmt(b.from)} – ${fmt(b.to)} · ${eur(b.total)}</small></div><button class="lnk" onclick="cancelB(${i})">Stornieren</button></div>`).join(""):`<p class="cmeta">Noch keine Mietbuchungen.</p>`;
- if(tab==="mine")body=S.mine.length?S.mine.map(x=>`<div class="li"><div class="e">${x.emoji}</div><div class="m"><b>${esc(x.title)}</b><small>${x.type==="rent"?"Vermietung":"Verkauf"} · ${S.bookings.filter(b=>b.item===x.id).length} Buchung(en)</small></div><b>${priceTxt(x)}</b></div>`).join(""):`<p class="cmeta">Du hast noch nichts inseriert. <a href="#" onclick="openNew();return false">Jetzt inserieren</a></p>`;
- openM(`<h3>Meine Aktivitäten</h3><div class="tabs">${Object.entries(T).map(([k,v])=>`<button class="chip ${k===tab?"on":""}" onclick="openMine('${k}')">${v}</button>`).join("")}</div>${body}`)}
-function cancelB(i){S.bookings.splice(i,1);save();render();openMine("bookings");toast("Buchung storniert")}
+function openMine(t){if(!ME)return openAuth("login",()=>openMine(t));tab=t||tab;const T={orders:"Käufe",bookings:"Mietbuchungen",mine:"Meine Inserate",konto:"Konto"};
+ const O=G.orders.filter(o=>o.uid===ME.id),B=G.bookings.filter(b=>b.uid===ME.id),L=G.listings.filter(l=>l.uid===ME.id);let body;
+ if(tab==="orders")body=O.length?O.map(o=>`<div class="li"><div class="e">${mini(o)}</div><div class="m"><b>${esc(o.title)}</b><small>Gekauft am ${fmt(o.date)}</small></div><b>${eur(o.price)}</b></div>`).join(""):`<p class="cmeta">Noch keine Käufe.</p>`;
+ if(tab==="bookings")body=B.length?B.map(b=>`<div class="li"><div class="e">${mini(b)}</div><div class="m"><b>${esc(b.title)}</b><small>${fmt(b.from)} – ${fmt(b.to)} · ${eur(b.total)}</small></div><button class="lnk" onclick="cancelB('${b.id}')">Stornieren</button></div>`).join(""):`<p class="cmeta">Noch keine Mietbuchungen.</p>`;
+ if(tab==="mine")body=L.length?L.map(x=>`<div class="li" style="cursor:pointer" onclick="openItem('${x.id}')"><div class="e">${mini({img:x.imgs&&x.imgs[0],emoji:x.emoji})}</div><div class="m"><b>${esc(x.title)}</b><small>${x.type==="rent"?`Vermietung · ${G.bookings.filter(b=>b.item===x.id).length} Buchung(en)`:G.sold.includes(x.id)?"Verkauf · verkauft":"Verkauf · aktiv"}</small></div><b>${priceTxt(x)}</b></div>`).join(""):`<p class="cmeta">Du hast noch nichts inseriert. <button class="link" onclick="openNew()">Jetzt inserieren</button></p>`;
+ if(tab==="konto")body=`<div class="box"><b style="font-size:1.1rem">${esc(ME.name)}</b><div class="cmeta">${ME.type==="email"?"✉️ E-Mail":"📱 Telefon"}: ${esc(ME.ident)}</div><div class="cmeta">Mitglied seit ${fmt(ME.created)}</div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="logout()">Abmelden</button><button class="btn ghost" onclick="delAccount(this)">Konto löschen</button></div>`;
+ openM(`<h3>Hallo, ${esc(ME.name.split(" ")[0])}!</h3><div class="tabs">${Object.entries(T).map(([k,v])=>`<button class="chip ${k===tab?"on":""}" onclick="openMine('${k}')">${v}</button>`).join("")}</div>${body}`)}
+function cancelB(id){G.bookings=G.bookings.filter(b=>b.id!==id);save();render();openMine("bookings");toast("Buchung storniert")}
 
 $("yr").textContent=new Date().getFullYear();render();
 </script>
